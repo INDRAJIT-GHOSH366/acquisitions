@@ -1,6 +1,8 @@
 import app from './app.js';
-const PORT = process.env.PORT || 3000;
+import logger from '#config/logger.js';
+
+const PORT = Number.parseInt(process.env.PORT ?? '3000', 10);
 
 app.listen(PORT, () => {
-  console.log(`Listening on http://localhost:${PORT}`);
+  logger.info(`Listening on http://localhost:${PORT}`);
 });
